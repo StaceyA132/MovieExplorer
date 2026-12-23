@@ -8,13 +8,14 @@ struct PosterCard: View {
             RemoteImage(url: movie.posterURL)
                 .aspectRatio(2 / 3, contentMode: .fit)
                 .clipShape(.rect(cornerRadius: 12))
-                .overlay(alignment: .bottomLeading) { RatingBadge(movie: movie).padding(6) }
                 .shadow(color: .black.opacity(0.2), radius: 5, y: 3)
             Text(movie.title)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(Theme.ink)
                 .lineLimit(2, reservesSpace: true)
                 .multilineTextAlignment(.leading)
+            // Below the poster, so it never covers the title printed on it.
+            RatingBadge(movie: movie)
         }
         .accessibilityElement(children: .combine)
     }
